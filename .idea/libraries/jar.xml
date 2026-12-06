@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="jar">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/jar/custom.jar!/" />
+      <root url="jar://$PROJECT_DIR$/jar/fan.jar!/" />
+      <root url="jar://$PROJECT_DIR$/jar/ccc.jar!/" />
+      <root url="jar://$PROJECT_DIR$/jar/108.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

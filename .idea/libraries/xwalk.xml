@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="xwalk">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/xwalk/crosswalk-apks-23.53.589.4-arm64.zip!/" />
+      <root url="jar://$PROJECT_DIR$/xwalk/crosswalk-apks-23.53.589.4-x86.zip!/" />
+      <root url="jar://$PROJECT_DIR$/xwalk/crosswalk-apks-23.53.589.4-x86_64.zip!/" />
+      <root url="jar://$PROJECT_DIR$/xwalk/crosswalk-apks-23.53.589.4-arm.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
