@@ -29,6 +29,7 @@ jobs:
         env:
           TVBOX_CONFIG_KEY: ${{ secrets.TVBOX_CONFIG_KEY }}
           TVBOX_CONFIG_IV: ${{ secrets.TVBOX_CONFIG_IV }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: '"$RUNNER_TEMP/tvbox-sources/bin/python" tools/update_sources.py'
 
       - name: Commit the update

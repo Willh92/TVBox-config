@@ -31,9 +31,21 @@ def fetch(url: str, limit: int) -> bytes:
     command = [
         curl, "--disable", "--fail", "--silent", "--show-error", "--location",
         "--proto", "=https", "--proto-redir", "=https", "--max-time", "30",
-        "--max-filesize", str(limit), "--retry", "2", "--user-agent", "TVBox-config-fan-update", url,
+        "--max-filesize", str(limit), "--retry", "2", "--user-agent", "TVBox-config-fan-update",
     ]
-    env = {name: value for name, value in os.environ.items() if name not in SECRET_NAMES}
+    github_token = os.environ.get("GITHUB_TOKEN")
+    if github_token and url.startswith("https://api.github.com/"):
+        command.extend([
+            "--header", f"Authorization: Bearer {github_token}",
+            "--header", "Accept: application/vnd.github+json",
+        ])
+    command.append(url)
+
+    env = {
+        name: value
+        for name, value in os.environ.items()
+        if name not in (*SECRET_NAMES, "GITHUB_TOKEN")
+    }
     try:
         data = subprocess.run(command, check=True, capture_output=True, env=env).stdout
     except subprocess.CalledProcessError as error:
